@@ -1,5 +1,9 @@
 # Binary Search On Answer Algorithm
-Basically you have to convert the question in these type of problems...
+
+> 1. Answer lies in a range which is indirectly getting derived from the array.
+> 2. You can convert the question like in the following questions [A condition for checking validity of an assumption is give].
+> 3. You can rule out half of the range based on what your present assumption gave you.
+
 
 Problem1 - [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/)
 
@@ -58,3 +62,62 @@ Problem 3 - [1552. Magnetic Force Between Two Balls](https://leetcode.com/proble
 
 </details>
 
+---
+Problem 4 - [1482. Minimum Number of Days to Make m Bouquets](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/description/)
+
+#### Solution:
+- Conversion:  
+>if I take x days will I be able to make m bouquests of k ADJACENT flowers.(Minimum bhool jaa abhi, vo binary search dekh lega).
+
+<details>
+<summary>The validity condition is a little bit tricky so check it out here:</summary>
+
+```C++
+class Solution {
+public:
+    bool isValid(vector<int>& bloomDay, int m, int k, long long mid){
+        int noOfBouquetsMade = 0;
+        int streak = 0;
+        // for(int i : bloomDay){ //---> agar days kam toh number of bouquets bhi kam
+        //     // k --> 1
+        //     if (i<=mid){
+        //         noOfBouquetsMade++;
+        //     }
+        // }
+
+        for(int i : bloomDay){
+            if(i > mid){
+                streak = 0;
+            }
+            else streak ++;
+            if(streak == k){
+                noOfBouquetsMade++;
+                streak = 0;
+            }
+        }
+        return (noOfBouquetsMade >= m);
+    }
+    int minDays(vector<int>& bloomDay, int m, int k) {
+        // if I take x days will I be able to make m bouquests of k ADJACENT flowers.
+        if ((long long)m*k > bloomDay.size()) return -1;
+        long long st = INT_MAX;
+        long long end = INT_MIN;
+        long long ans = 0;
+        for(long long i : bloomDay){
+            st = min(st,i);
+            end = max(end,i);
+        }
+        while(st<=end){
+            long long mid = st + (end-st)/2;
+            if(isValid(bloomDay,m,k,mid)){
+                end = mid - 1;
+                ans = mid;
+            }
+            else st = mid + 1;
+        }
+        return ans;
+    }
+};
+```
+
+</details>
