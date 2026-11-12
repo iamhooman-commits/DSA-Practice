@@ -1,0 +1,21 @@
+class Solution {
+public:
+    bool isValid(string s) {
+        stack<char> st;
+        for (char val : s){
+            if(val == '(' || val == '[' || val == '{'){ //Case of opening brackets
+                st.push(val);
+            }
+            else { // Case of closing brackets
+                if(st.empty()) return false;
+                else if(val == ')' && st.top() == '(' ||
+                        val == '}' && st.top() == '{' ||
+                        val == ']' && st.top() == '['){
+                            st.pop();
+                        }
+                else return false;
+            }
+    }
+    return st.empty();
+    }
+};
